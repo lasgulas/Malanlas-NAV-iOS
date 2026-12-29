@@ -80,5 +80,17 @@
         return{along:c.along,maxspeed:c.maxspeed}})});
     }
   },1500);
+
+  window.__expiryInfo=function(days){
+    if(days==null||days>2)return;
+    var el=document.createElement("div");
+    el.textContent=days<=0?"導航 App 簽名今天到期，請開 SideStore 按 Refresh All 刷新":
+      "導航 App 簽名剩 "+days+" 天到期，記得開 SideStore 刷新";
+    el.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;"+
+      "background:#b45309;color:#fff;padding:12px 14px;border-radius:12px;"+
+      "font-size:15px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.35)";
+    el.onclick=function(){el.remove()};
+    document.body.appendChild(el);
+  };
   post({type:"ready"});
 })();
