@@ -40,6 +40,7 @@ final class ViewController: UIViewController, WKScriptMessageHandler, CLLocation
         try? AVAudioSession.sharedInstance().setActive(true)
 
         UIApplication.shared.isIdleTimerDisabled = true
+        ExpiryReminder.schedule()
     }
 
     // MARK: - JS bridge
@@ -52,6 +53,11 @@ final class ViewController: UIViewController, WKScriptMessageHandler, CLLocation
         case "ready":
             pageReady = true
             startLocation()
+            if let days = ExpiryReminder.daysLeft() {
+                webView.evaluateJavaScript(
+                    "window.__expiryInfo && window.__expiryInfo(\(days))",
+                    completionHandler: nil)
+            }
         case "startLocation":
             startLocation()
         case "startGuidance":
